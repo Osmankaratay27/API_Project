@@ -8,9 +8,18 @@ app.use(express.json());
 let users = [];
 let idCounter = 1;
 
-// GET
+// GET ALL
 app.get("/users", (req, res) => {
   res.json(users);
+  console.log("Selammmm")
+});
+
+// GET BY ID
+app.get("/users/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+  const user = users.find(u => u.id === id);
+  if (!user) return res.status(404).json({ message: "User not found" });
+  res.json(user);
 });
 
 // POST
