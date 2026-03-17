@@ -11,7 +11,7 @@ let idCounter = 1;
 // GET ALL
 app.get("/users", (req, res) => {
   res.json(users);
-  console.log("Selammmm")
+  console.log("Selam");
 });
 
 // GET BY ID
